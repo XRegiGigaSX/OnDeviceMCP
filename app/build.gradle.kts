@@ -39,6 +39,10 @@ android {
     buildFeatures {
         compose = true
     }
+
+    aaptOptions {
+        noCompress(".task")
+    }
 }
 
 dependencies {
@@ -79,8 +83,15 @@ dependencies {
     kapt("com.google.dagger:hilt-android-compiler:2.51.1")
 
     // On-Device AI - MediaPipe GenAI
-    implementation("com.google.mediapipe:tasks-genai:0.10.14")
+    implementation("com.google.mediapipe:tasks-genai:0.10.24")
+    implementation("com.google.mediapipe:tasks-vision:0.10.14") 
+
+    // Material Icons Extended
+    implementation("androidx.compose.material:material-icons-extended")
 
     // JSON Parsing
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+
+    //permissions
+    implementation("com.google.accompanist:accompanist-permissions:0.35.1-alpha")
 }
